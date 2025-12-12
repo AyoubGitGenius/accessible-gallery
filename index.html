@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Accessible Interactive Photo Gallery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      padding: 1rem;
+      background-color: #f5f5f5;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    p.intro {
+      max-width: 40rem;
+      margin: 0 auto 1.5rem auto;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    figure {
+      margin: 0;
+      padding: 0.5rem;
+      background-color: #ffffff;
+      border-radius: 4px;
+      border: 2px solid transparent;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    figure figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    /* Visual effect for hover/focus */
+    .highlighted {
+      border-color: #005fcc;
+      box-shadow: 0 0 0 3px rgba(0, 95, 204, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Visible focus outline for keyboard users */
+    figure:focus-visible {
+      outline: 3px solid #ff9900;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Accessible Interactive Photo Gallery</h1>
+  <p class="intro">
+    Use a mouse to hover over the photos or use Tab and Shift+Tab to move keyboard focus.
+    Each image has descriptive alternative text, and all items are reachable by keyboard.
+  </p>
+
+  <section class="gallery" aria-label="Travel photo gallery">
+    <figure class="photo-item">
+      <img src="forest-8684668_1280.jpg"
+           alt="Sunrise over a calm lake with mountains reflected in the water.">
+      <figcaption>Sunrise at the mountain lake</figcaption>
+    </figure>
+
+    <figure class="photo-item">
+      <img src="glacier-7187291_1280.jpg"
+           alt="Close-up of a honeybee collecting pollen from a bright purple flower.">
+      <figcaption>Honeybee on a flower</figcaption>
+    </figure>
+
+    <figure class="photo-item">
+      <img src="aurora-borealis-1032517_1280.jpg"
+           alt="Narrow cobblestone street lined with old stone houses and hanging plants.">
+      <figcaption>Old cobblestone street</figcaption>
+    </figure>
+
+    <figure class="photo-item">
+      <img src="ocean-7461792_1280.jpg"
+           alt="City skyline at night with skyscrapers lit up beside a river.">
+      <figcaption>Night city skyline</figcaption>
+    </figure>
+
+    <figure class="photo-item">
+      <img src="sailboat-9597523_1280.jpg"
+           alt="Path through a green forest with sunlight coming through the trees.">
+      <figcaption>Forest walking path</figcaption>
+    </figure>
+
+    <figure class="photo-item">
+      <img src="sunset-7133867_1280.jpg"
+           alt="Beach with gentle waves and a pink and orange sunset sky.">
+      <figcaption>Sunset on the beach</figcaption>
+    </figure>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
